@@ -1,0 +1,35 @@
+/* the only word that lives in CSS: the folded chat button */
+:root:lang(es) {
+	--ask: 'chat';
+}
+
+/* the menu in Spanish is longer */
+@media (max-width: 480px) {
+	:root:lang(es) #bar nav a {
+		padding: 0 5.5px;
+	}
+	:root:lang(es) #lg {
+		width: 30px;
+		min-width: 0;
+		padding: 1px 0;
+	}
+}
+@media (max-width: 380px) {
+	:root:lang(es) #bar nav a {
+		padding: 0 4.6px;
+		font-size: 12px;
+		letter-spacing: -0.02em;
+		word-spacing: -0.4px;
+	}
+	:root:lang(es) #lg {
+		width: 23px;
+	}
+	:root:lang(es) #sun {
+		width: 32px;
+		min-width: 0;
+		margin-right: -6px;
+	}
+	:root:lang(es) #bar .mark {
+		width: 40px;
+	}
+}

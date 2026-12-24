@@ -1,0 +1,318 @@
+/* one scale for everything: radii 6 10 16, controls 44 (48 on phones), mono 13 14 16, text 17 and --lead, one inner padding */
+:root {
+	--lead: clamp(18px, 1.5vw, 21px);
+	--pad: clamp(20px, 2vw, 28px);
+	--gut: calc((100% - min(1280px, 100% - clamp(32px, 8vw, 112px))) / 2);
+	--ctl: 44px;
+}
+#session {
+	border-radius: 16px;
+	right: var(--gut);
+}
+#ask {
+	padding: 5px;
+	grid-template-columns: 40px minmax(0, 1fr) auto 44px;
+}
+#ask label,
+#q,
+#ask button {
+	height: 44px;
+}
+#ask button {
+	width: 44px;
+}
+#q {
+	padding: 10px 0;
+}
+#q {
+	min-height: 44px;
+}
+#ask kbd {
+	margin-right: 2px;
+}
+#ahead {
+	padding-left: 20px;
+	height: 52px;
+}
+.p,
+#learn,
+#learn summary,
+#about figure img,
+#jobs.fold + #older {
+	border-radius: 16px;
+}
+.gate,
+.ev button,
+.next button,
+.gate button,
+.gate a,
+#ahead button {
+	border-radius: 10px;
+}
+.ev button,
+.next button,
+#ahead button {
+	min-height: 40px;
+}
+.links a,
+.links button,
+#layers button {
+	min-height: var(--ctl);
+}
+#bar nav a {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 14px;
+}
+#learn li a {
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	padding-block: 0;
+}
+.k,
+.rows i,
+#ask kbd {
+	font-size: 13px;
+}
+.when,
+#cap,
+#learn h4,
+.priv {
+	font-size: 14px;
+}
+.rows strong,
+.me {
+	font-size: 16px;
+}
+.rows strong {
+	letter-spacing: -0.02em;
+}
+.ev button,
+.next button,
+#ahead button {
+	font-size: 14px;
+}
+.hero .lead,
+#smith .d,
+#about p,
+.did strong,
+.verbs strong,
+#learn summary strong,
+.wide .tx p:not(.k) {
+	font-size: var(--lead);
+}
+#learn li strong {
+	font-size: 18px;
+}
+#rig h3 {
+	font-size: clamp(38px, 5.6vw, 76px);
+	line-height: 1;
+	letter-spacing: -0.045em;
+	max-width: 15ch;
+}
+.tx,
+#learn summary {
+	padding: var(--pad);
+}
+#learn .two {
+	padding: 4px var(--pad) var(--pad);
+}
+#jobs.fold + #older {
+	padding: 18px var(--pad);
+}
+.sub {
+	margin: clamp(56px, 6vw, 88px) 0 20px;
+}
+#learn {
+	margin-top: clamp(56px, 6vw, 88px);
+}
+.orb {
+	--dy: 0;
+}
+.orb {
+	transform: translateY(calc(var(--dy) * 110px)) scale(1.1);
+}
+.land .orb {
+	transform: translateY(calc(var(--dy) * 70px));
+}
+@media (max-width: 860px) {
+	:root {
+		--ctl: 48px;
+	}
+	#session {
+		left: 16px;
+		right: 16px;
+	}
+	#ask {
+		grid-template-columns: 40px minmax(0, 1fr) 44px;
+	}
+	#jobs {
+		margin-left: 9px;
+	}
+	.g {
+		padding-left: 23px;
+	}
+	.did strong {
+		line-height: 1.4;
+	}
+	#smith .at {
+		font-size: 18px;
+		margin-top: 16px;
+	}
+	#bar nav a {
+		font-size: 13px;
+		padding: 0 5px;
+	}
+	#start {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	#start > * {
+		justify-content: center;
+		padding: 0 8px;
+	}
+	.links {
+		gap: 8px;
+	}
+	#layers button {
+		border-radius: 10px;
+	}
+	[data-slot='board'] {
+		margin-top: 52px;
+	}
+	.verbs {
+		margin-top: 32px;
+	}
+	.verbs li {
+		padding: 16px 0;
+	}
+	.rows span,
+	.who p,
+	.did li,
+	.verbs p {
+		font-size: 16px;
+	}
+	#learn li p,
+	#learn summary span,
+	.tx p:not(.k),
+	.say,
+	.pts li {
+		font-size: 16px;
+	}
+	#jobs.fold + #older {
+		font-size: 16px;
+	}
+	.wide .tx p:not(.k) {
+		font-size: 16px;
+	}
+}
+#learn,
+#jobs.fold + #older {
+	border: 0;
+	box-shadow: 0 0 0 1px var(--line);
+}
+#session:focus-within {
+	border-color: color-mix(in srgb, var(--acc) 65%, transparent);
+}
+.g.lit {
+	outline: 0;
+	border-radius: 0;
+}
+.g.lit h3 {
+	text-decoration: underline;
+	text-decoration-color: var(--acc);
+	text-decoration-thickness: 0.09em;
+	text-underline-offset: 0.16em;
+}
+@media (max-width: 860px) {
+	[data-slot='mark'] {
+		width: clamp(250px, 1.12 * (var(--vh, 1svh) * 100 - 380px), 110vw);
+	}
+}
+@media (max-width: 400px) {
+	#q::placeholder {
+		font-size: 14px;
+		letter-spacing: -0.02em;
+	}
+}
+
+@media (min-width: 861px) {
+	.ft {
+		min-height: 44px;
+	}
+}
+@media (max-width: 400px) {
+	[data-slot='mark'] {
+		width: clamp(240px, 1.12 * (var(--vh, 1svh) * 100 - 404px), 110vw);
+	}
+	#start > * {
+		padding: 0 4px;
+		letter-spacing: -0.035em;
+		white-space: nowrap;
+	}
+}
+
+#bar nav a:last-child {
+	padding-right: 0;
+}
+@media (max-width: 620px) {
+	#bar nav a {
+		padding: 0 7px;
+	}
+}
+
+[data-slot='board'] {
+	aspect-ratio: 2.35;
+	width: clamp(min(100%, 540px), (100svh - 150px) * 2.35, min(100%, 1320px));
+	margin-top: 12px;
+}
+@media (max-width: 540px) {
+	[data-slot='board'] {
+		width: 100%;
+		aspect-ratio: 0.81;
+		margin-top: 52px;
+	}
+}
+@media (hover: none) {
+	#ask {
+		grid-template-columns: 40px minmax(0, 1fr) 44px;
+	}
+}
+body {
+	position: relative;
+}
+@media (max-width: 540px) {
+	[data-slot='board'] {
+		margin-top: 30px;
+	}
+}
+
+/* the small chat button keeps its word when he is sitting on it */
+@media (max-height: 500px) and (min-width: 560px) and (max-width: 1000px) {
+	#session.home:not(.open):not(.busy):not(:focus-within) {
+		width: 96px;
+	}
+	#session.home:not(.open):not(.busy):not(:focus-within) #q {
+		width: 86px;
+		background-image: none !important;
+	}
+	#session.open {
+		width: min(500px, 56vw);
+	}
+	#session.home:not(.open):not(.busy):not(:focus-within) #ask::after {
+		content: var(--ask, 'ask');
+		position: absolute;
+		inset: 0 17px 0 0;
+		display: grid;
+		place-items: center end;
+		font: 600 14px var(--mono);
+		color: var(--txt);
+		pointer-events: none;
+	}
+	[data-slot='mark'] {
+		-webkit-mask: linear-gradient(#0000 2%, #000 17%);
+		mask: linear-gradient(#0000 2%, #000 17%);
+	}
+}

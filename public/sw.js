@@ -1,53 +1,53 @@
-// Minimal, safe service worker.
-// - Hashed build assets (immutable) -> cache-first.
-// - HTML/navigation -> network-first (so new deploys are picked up immediately),
-//   falling back to cache when offline.
-const CACHE = 'pjdpr-v1'
+// Installable, and still there without a connection.
+//   pages            network first, the last copy when offline
+//   /assets/*        cache first: the name changes with the content
+//   other files      the copy at once, refreshed behind it
+//   video and PDF    left to the browser, which asks for them in pieces
+const CACHE = 'serallap-v3';
+const MAX = 120;
 
-self.addEventListener('install', () => self.skipWaiting())
+self.addEventListener('install', () => self.skipWaiting());
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))),
-    ).then(() => self.clients.claim()),
-  )
-})
+self.addEventListener('activate', event => {
+	event.waitUntil(
+		(async () => {
+			for (const name of await caches.keys()) if (name !== CACHE) await caches.delete(name);
+			await self.clients.claim();
+		})(),
+	);
+});
 
-self.addEventListener('fetch', (event) => {
-  const req = event.request
-  if (req.method !== 'GET') return
-  const url = new URL(req.url)
-  if (url.origin !== self.location.origin) return
+const keep = async (request, response) => {
+	if (response.status !== 200) return;
+	const cache = await caches.open(CACHE);
+	await cache.put(request, response);
+	const keys = await cache.keys();
+	for (const old of keys.slice(0, Math.max(0, keys.length - MAX))) await cache.delete(old);
+};
 
-  const isHTML = req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html')
+const refresh = async (event, request) => {
+	const response = await fetch(request);
+	event.waitUntil(keep(request, response.clone()));
+	return response;
+};
 
-  if (isHTML) {
-    // network-first for documents
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone()
-          caches.open(CACHE).then((c) => c.put(req, copy))
-          return res
-        })
-        .catch(() => caches.match(req).then((r) => r || caches.match('/'))),
-    )
-    return
-  }
+self.addEventListener('fetch', event => {
+	const { request } = event;
+	const url = new URL(request.url);
+	if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+	if (request.headers.has('range') || /\.(mp4|pdf)$/.test(url.pathname)) return;
 
-  // cache-first for static assets (vite assets are content-hashed)
-  event.respondWith(
-    caches.match(req).then(
-      (cached) =>
-        cached ||
-        fetch(req).then((res) => {
-          if (res.ok && (url.pathname.startsWith('/assets/') || /\.(woff2?|png|jpe?g|webp|svg|ico)$/.test(url.pathname))) {
-            const copy = res.clone()
-            caches.open(CACHE).then((c) => c.put(req, copy))
-          }
-          return res
-        }),
-    ),
-  )
-})
+	if (request.mode === 'navigate') {
+		event.respondWith(refresh(event, '/').catch(async () => (await caches.match('/')) || Response.error()));
+		return;
+	}
+
+	event.respondWith(
+		(async () => {
+			const cached = await caches.match(request);
+			if (!cached) return refresh(event, request);
+			if (!url.pathname.startsWith('/assets/')) event.waitUntil(refresh(event, request).catch(() => {}));
+			return cached;
+		})(),
+	);
+});
