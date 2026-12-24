@@ -1,84 +1,410 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- Primary meta -->
-    <title>David Pallarés Robaina — Backend Developer (Python · Django · React)</title>
-    <meta name="description" content="David Pallarés Robaina — Backend / full-stack developer (Python, Django, PostgreSQL, Docker, React, TypeScript) based in Seville, Spain. Terminal-themed portfolio with selected projects and experience." />
-    <meta name="author" content="David Pallarés Robaina" />
-    <meta name="keywords" content="David Pallarés Robaina, backend developer, full-stack developer, Python, Django, React, TypeScript, PostgreSQL, Docker, Seville, portfolio" />
-    <meta name="theme-color" content="#1a1b26" />
-    <link rel="canonical" href="https://serallap.com/" />
+		<title>David Pallarés Robaina · Full-stack Software Engineer</title>
+		<meta
+			name="description"
+			content="Software engineer in Seville, Spain. Python, Django, TypeScript and Vue at Smith.ai, fully remote. Maker of agentglass and Alavera TCG. Projects, experience and CV."
+		/>
+		<link rel="canonical" href="https://serallap.com/" />
 
-    <!-- Icons & manifest -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="icon" type="image/png" href="/dpr_dark.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+		<!-- Before the first paint: the theme, and whether the entrance plays. If the scripts never arrive, the page shows itself after nine seconds. -->
+		<script>
+			(() => {
+				const html = document.documentElement;
+				let mode;
+				try {
+					mode = localStorage.getItem('mode');
+				} catch {}
+				html.dataset.mode = mode || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+				if (!/^#?(top)?$/.test(location.hash) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+				html.classList.add('enter');
+				window.ENTER = new Promise(done => {
+					window.__in = from => {
+						if (!html.classList.contains('enter')) return;
+						html.classList.remove('enter', 'typing');
+						html.classList.add('in');
+						setTimeout(() => html.classList.remove('in'), 1500);
+						done(from);
+					};
+				});
+				window.__t9 = setTimeout(() => window.__in(), 9000);
+			})();
+		</script>
 
-    <!-- Preload the primary UI font to cut first-paint flash -->
-    <link rel="preload" href="/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preconnect" href="https://raw.githubusercontent.com" />
+		<!-- Google Analytics and Tag Manager -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-YPPQP0N1Y3"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag('js', new Date());
+			gtag('config', 'G-YPPQP0N1Y3');
+			dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+		</script>
+		<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TGKKR32S"></script>
+	</head>
+	<body>
+		<noscript
+			><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TGKKR32S" height="0" width="0" style="display: none; visibility: hidden"></iframe
+		></noscript>
+		<div id="glbox" aria-hidden="true"><canvas id="gl"></canvas></div>
+		<header id="bar">
+			<div class="wrap">
+				<a class="mark" href="#top" aria-label="DPR, back to top"></a>
+				<nav aria-label="Sections">
+					<a href="#experience">Experience</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+				</nav>
+				<button id="lg" type="button" lang="es">ES</button
+				><button id="sun" type="button">
+					<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+						<circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2" />
+						<path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor" />
+					</svg>
+				</button>
+			</div>
+		</header>
+		<main>
+			<section id="top">
+				<div class="wrap hero">
+					<div>
+						<h1>David Pallarés</h1>
+						<p class="lead">
+							<strong>Full-stack Software Engineer at Smith.ai,</strong> remote from Seville. I work with Python, Django, TypeScript and Vue, and I
+							build the tools I can’t find.
+						</p>
+						<div class="links" id="start">
+							<button class="go" data-ask="give me the tour">Give me the tour</button><button data-ask="match a job offer">Match a job offer</button
+							><button data-cvv aria-label="Open the CV">CV</button>
+						</div>
+					</div>
+					<div class="slotbox">
+						<div data-slot="mark" role="img" aria-label="The DPR logo made of flowing particles above a moving row of projects"></div>
+						<div class="still">
+							<i></i
+							><span
+								><a href="#pawcook" aria-label="PawCook"><canvas width="264" height="303" data-tile="pawcook"></canvas></a
+								><a href="#agentglass" aria-label="agentglass"><canvas width="264" height="303" data-tile="agentglass"></canvas></a
+								><a href="#alavera" aria-label="Alavera TCG"><canvas width="264" height="303" data-tile="alavera"></canvas></a
+								><a href="#vecinal" aria-label="Vecinal"><canvas width="264" height="303" data-tile="vecinal"></canvas></a
+							></span>
+						</div>
+						<p id="orbit-hint">Pick a project</p>
+					</div>
+				</div>
+			</section>
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="David Pallarés Robaina" />
-    <meta property="og:title" content="David Pallarés Robaina — Backend Developer" />
-    <meta property="og:description" content="Backend / full-stack developer (Python · Django · React · TypeScript) in Seville. Selected projects, experience and an interactive terminal." />
-    <meta property="og:image" content="https://serallap.com/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://serallap.com/" />
+			<section id="experience">
+				<div class="wrap">
+					<article id="smith">
+						<div>
+							<h2>Software Engineer</h2>
+							<p class="at">at <a href="https://smith.ai/">Smith.ai</a>, remote, since January 2026</p>
+						</div>
+						<p class="d">Full-stack work on a scalable, cloud-based SaaS product, from design to production.</p>
+					</article>
+					<ul class="verbs">
+						<li>
+							<strong>Build</strong>
+							<p>Backend services and APIs with Python and Django, and the web interfaces with TypeScript and Vue.</p>
+						</li>
+						<li>
+							<strong>Maintain</strong>
+							<p>Tests, code reviews, performance, reliability and security, down to the containers and the CI/CD pipelines.</p>
+						</li>
+						<li>
+							<strong>Integrate</strong>
+							<p>Third-party services and LLM technologies, together with product, QA and engineering.</p>
+						</li>
+					</ul>
+					<p class="k" id="now">
+						<span>Python</span><span>Django</span><span>TypeScript</span><span>Vue</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span
+						><span>Docker</span><span>AWS</span><span>Terraform</span><span>GitHub Actions</span><span>REST APIs</span><span>LLMs</span>
+					</p>
+					<h3 class="sub">Before that</h3>
+					<ol id="jobs" class="fold"></ol>
+					<button id="older">OXYGEN, freelance, Clarity&nbsp;AI and Reboot&nbsp;Academy</button>
+				</div>
+			</section>
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="David Pallarés Robaina — Backend Developer" />
-    <meta name="twitter:description" content="Backend / full-stack developer (Python · Django · React · TypeScript) in Seville." />
-    <meta name="twitter:image" content="https://serallap.com/og.png" />
+			<section id="work">
+				<div class="wrap">
+					<h2>Things I've built</h2>
+					<div id="grid">
+						<article class="p wide" id="agentglass">
+							<div
+								class="cv"
+								data-cv="agentglass"
+								role="img"
+								aria-label="Six loose tools fall into orbit around a violet planet, lock into one window, and an agent is told no"
+							></div>
+							<div class="tx">
+								<h3 class="nm">agentglass</h3>
+								<p>One desktop window for all my coding agents: their terminals, diffs, pull requests and pending approvals. I use it every day.</p>
+								<div class="ft">
+									<p class="k"><span>Bun</span><span>TypeScript</span><span>React</span><span>Electron</span></p>
+									<div class="links">
+										<a class="go" href="https://sirallap.github.io/agentglass/demo/">Live demo</a
+										><a href="https://github.com/SirAllap/agentglass">Source</a><button data-shots="agentglass">Screens</button>
+									</div>
+								</div>
+							</div>
+						</article>
+						<article class="p wide" id="alavera">
+							<div class="cv" data-cv="alavera" role="img" aria-label="A card lands on the Alavera board and captures the two beside it"></div>
+							<div class="tx">
+								<h3 class="nm">Alavera TCG</h3>
+								<p>
+									A trading card game played live against other people or an AI. The rules engine is plain Python, matches run over WebSockets, and
+									there are 226 test suites behind it.
+								</p>
+								<div class="ft">
+									<p class="k"><span>Python</span><span>Django</span><span>WebSockets</span><span>Redis</span><span>React</span></p>
+									<div class="links">
+										<a class="go" href="mailto:david.pr.developer@gmail.com?subject=A%20walkthrough%20of%20Alavera%20TCG"
+											>Email me for a walkthrough</a
+										><button data-shots="alavera">Screenshot</button>
+									</div>
+								</div>
+							</div>
+						</article>
+						<article class="p" id="vecinal">
+							<div
+								class="cv"
+								data-cv="vecinal"
+								role="img"
+								aria-label="A block of flats where the fees get paid, a leak gets fixed and the pool gets booked"
+							></div>
+							<div class="tx">
+								<h3 class="nm">Vecinal</h3>
+								<p>Management software for residents' communities: fees, repairs, bookings and meetings. Each community only sees its own data.</p>
+								<div class="ft">
+									<p class="k"><span>Python</span><span>Django</span><span>PostgreSQL</span></p>
+									<div class="links">
+										<a class="go" href="mailto:david.pr.developer@gmail.com?subject=A%20walkthrough%20of%20Vecinal">Email me for a walkthrough</a>
+									</div>
+								</div>
+							</div>
+						</article>
+						<article class="p" id="rumio">
+							<div class="cv" data-cv="rumio" role="img" aria-label="A route draws itself over a map while distance and climb add up"></div>
+							<div class="tx">
+								<h3 class="nm">Rumio</h3>
+								<p>Share and discover outdoor routes. Upload a GPX and it works out distance, climb, difficulty and the best hour to set off.</p>
+								<div class="ft">
+									<p class="k"><span>Django</span><span>PostGIS</span><span>Next.js</span><span>React Native</span></p>
+									<div class="links"><a class="go" href="https://github.com/SirAllap/rumio">Source</a></div>
+								</div>
+							</div>
+						</article>
+						<article class="p" id="rigset">
+							<div
+								class="cv"
+								data-cv="rigset"
+								role="img"
+								aria-label="A desk in the dark with a split keyboard, headphones and a microphone. A game opens on the monitor and the mouse drops from 1600 to 800 DPI"
+							></div>
+							<div class="tx">
+								<h3 class="nm">Rigset</h3>
+								<p>
+									One panel for every device on your desk, made for Omarchy, a Linux desktop. Open a game and your mouse switches to its game
+									settings.
+								</p>
+								<div class="ft">
+									<p class="k"><span>QML</span><span>Hyprland</span></p>
+									<div class="links">
+										<a class="go" href="https://github.com/SirAllap/omarchy-rigset">Get Rigset</a><button data-shots="rigset">Screens</button>
+									</div>
+								</div>
+							</div>
+						</article>
+						<article class="p" id="fulla">
+							<div class="cv" data-cv="fulla" role="img" aria-label="A round vessel fills with a salary and drains with the rent"></div>
+							<div class="tx">
+								<h3 class="nm">Fulla</h3>
+								<p>
+									Household expenses on Android: what comes in, what goes out and who owes whom. It works offline, and syncs between phones through
+									your own Supabase.
+								</p>
+								<div class="ft">
+									<p class="k"><span>Kotlin</span><span>Android</span><span>Supabase</span></p>
+									<div class="links">
+										<a class="go" href="https://sirallap.github.io/fulla/">See Fulla</a><a href="https://github.com/SirAllap/fulla">Source</a
+										><button data-shots="fulla">Screens</button>
+									</div>
+								</div>
+							</div>
+						</article>
+						<div class="more" role="group" aria-label="More projects">
+							<article class="p" id="solfa">
+								<div
+									class="cv"
+									data-cv="solfa"
+									role="img"
+									aria-label="A turntable in the dark. One key starts the record inside a ring of sound; another changes the song, and the whole room changes colour"
+								></div>
+								<div class="tx">
+									<h3 class="nm">Solfa</h3>
+									<p>
+										YouTube Music from the keyboard, for Omarchy: search, queue, library and lyrics in one panel. The web player stays hidden and
+										never takes focus.
+									</p>
+									<div class="ft">
+										<p class="k"><span>QML</span><span>Python</span></p>
+										<div class="links">
+											<a class="go" href="https://github.com/SirAllap/omarchy-solfa">Get Solfa</a><button data-shots="solfa">Screens</button>
+										</div>
+									</div>
+								</div>
+							</article>
+							<article class="p" id="swapkin">
+								<div class="cv" data-cv="swapkin" role="img" aria-label="One account runs out of quota and another takes its place"></div>
+								<div class="tx">
+									<h3 class="nm">Swapkin</h3>
+									<p>Switch between coding-agent accounts, like work and personal, without logging in again, and see how much you have used.</p>
+									<div class="ft">
+										<p class="k"><span>QML</span><span>Bash</span></p>
+										<div class="links">
+											<a class="go" href="https://github.com/SirAllap/omarchy-swapkin">Get Swapkin</a><button data-shots="swapkin">Screens</button>
+										</div>
+									</div>
+								</div>
+							</article>
+							<article class="p" id="pawcook">
+								<div class="cv" data-cv="pawcook" role="img" aria-label="A bowl fills by weight, and an onion is turned away"></div>
+								<div class="tx">
+									<h3 class="nm">PawCook</h3>
+									<p>Home-cooked meals for dogs and cats, with portions checked against veterinary standards.</p>
+									<div class="ft">
+										<p class="k"><span>TypeScript</span><span>React</span></p>
+										<div class="links">
+											<a class="go" href="https://sirallap.github.io/pawcook/">Open PawCook</a><a href="https://github.com/SirAllap/pawcook">Source</a
+											><button data-shots="pawcook">Screenshot</button>
+										</div>
+									</div>
+								</div>
+							</article>
+							<article class="p" id="context-diet">
+								<div class="cv" data-cv="diet" role="img" aria-label="Bars of re-read tokens growing each turn, then shrinking"></div>
+								<div class="tx">
+									<h3 class="nm">context-diet</h3>
+									<p>Shows where a coding agent spends its tokens, and moves long reads out of the main conversation.</p>
+									<div class="ft">
+										<p class="k"><span>agentglass plugin</span></p>
+										<div class="links"><a class="go" href="https://github.com/SirAllap/context-diet">Get context-diet</a></div>
+									</div>
+								</div>
+							</article>
+						</div>
+					</div>
+					<h3 class="sub">Smaller tools</h3>
+					<div id="rows" class="rows fold"></div>
+					<button id="more3">Three more small tools</button>
+					<h3 class="sub">Client sites</h3>
+					<div id="arch" class="rows"></div>
+					<details id="learn">
+						<summary><strong>Class projects</strong><span>From my training at OXYGEN Academy and Reboot Academy</span></summary>
+						<div class="two">
+							<div>
+								<h4>OXYGEN Academy</h4>
+								<ul id="oxy"></ul>
+							</div>
+							<div>
+								<h4>Reboot Academy</h4>
+								<ul id="reb"></ul>
+							</div>
+						</div>
+					</details>
+				</div>
+			</section>
 
-    <!-- Structured data: Person -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "David Pallarés Robaina",
-      "jobTitle": "Backend Developer",
-      "url": "https://serallap.com/",
-      "image": "https://serallap.com/og.png",
-      "address": { "@type": "PostalAddress", "addressLocality": "Seville", "addressCountry": "ES" },
-      "knowsLanguage": ["es", "en"],
-      "knowsAbout": ["Python", "Django", "PostgreSQL", "Docker", "React", "TypeScript", "Node.js"],
-      "sameAs": [
-        "https://github.com/SirAllap",
-        "https://www.linkedin.com/in/davidpallaresrobaina/"
-      ]
-    }
-    </script>
+			<section id="about">
+				<div class="wrap">
+					<figure>
+						<img loading="lazy" src="/img/me.webp" alt="Illustrated portrait of David with Luna, a black and white dog" width="720" height="779" />
+					</figure>
+					<div>
+						<h2>Code that still makes sense in six months</h2>
+						<p>
+							My days are Python, Django, TypeScript and Vue, with coding agents as part of how I work: I plan, they help, and I review what comes
+							back. I built agentglass to keep them all in one window.
+						</p>
+						<p>I care about solid foundations, and I enjoy making an existing project more reliable as much as starting a new one from scratch.</p>
+						<p id="turf">I’m most at home with Django, React, PostgreSQL and Docker, on Linux.</p>
+					</div>
+				</div>
+			</section>
 
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YPPQP0N1Y3"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', 'G-YPPQP0N1Y3');
-    </script>
-    <!-- Google Tag Manager -->
-    <script>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-TGKKR32S');
-    </script>
-  </head>
-  <body>
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TGKKR32S"
-      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+			<section id="year">
+				<div class="wrap">
+					<h2 id="blocks">One block for every day of 2026</h2>
+					<p class="ysub">The taller the block, the more commits I made that day.</p>
+					<div id="ymode" role="group" aria-label="Days to light up"></div>
+					<p id="ycap" aria-live="polite"></p>
+				</div>
+				<div data-slot="year" role="img" aria-label="A ring in 3D with one block for each day of 2026, taller on the days with more commits">
+					<p id="yhole"><b>306</b><span>days with commits</span></p>
+				</div>
+			</section>
+
+			<section id="keys">
+				<div class="wrap" id="rig">
+					<h3 id="vim">Vim motions have ruined every other editor for me.</h3>
+					<div id="layers" role="group" aria-label="Keyboard layer"></div>
+					<p id="cap"></p>
+				</div>
+				<div
+					data-slot="board"
+					id="board"
+					role="img"
+					aria-label="David's 56-key split keyboard in 3D, with h, j, k and l marked on the home row"
+				></div>
+				<p class="wrap" id="caps">
+					Keycaps: <a href="https://github.com/braindefender/KLP-Lame-Keycaps">KLP Lamé</a> by braindefender,
+					<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, redrawn from the original models.
+				</p>
+			</section>
+
+			<section id="contact">
+				<div class="wrap">
+					<h2 id="hola">Let's talk</h2>
+					<p class="av">Got something in mind, or a question about one of my projects? Write to me.</p>
+					<a class="mail" href="mailto:david.pr.developer@gmail.com">david.pr.developer@gmail.com</a>
+					<div class="links">
+						<button id="cv">CV (PDF)</button><a href="https://github.com/SirAllap">GitHub</a
+						><a href="https://www.linkedin.com/in/davidpallaresrobaina/">LinkedIn</a>
+					</div>
+					<div id="deal" role="group" aria-label="Your agent asks for approval" inert>
+						<div>
+							<div class="c">
+								<span></span>
+								<p></p>
+								<div><button type="button" data-no>Deny</button><button type="button" data-ok>Allow</button></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+		<footer>David Pallarés. The agent runs in your browser, with no language model. <button data-ask="prove it">Prove it</button></footer>
+		<div id="session" data-nosnippet class="dock">
+			<div id="ahead"><span id="stat" aria-live="polite">ready</span><button id="stop" hidden>stop</button><button id="min">hide</button></div>
+			<div id="log" role="log" aria-label="Agent session" tabindex="0"><p id="hello"></p></div>
+			<form id="ask">
+				<label for="q" aria-label="Ask the agent"><i class="chev"></i></label
+				><textarea id="q" rows="1" autocapitalize="off" spellcheck="false"></textarea><kbd aria-hidden="true">/</kbd
+				><button aria-label="Run"><i></i></button>
+			</form>
+			<div id="foot" aria-hidden="true"><b></b><span>no LLM inside</span></div>
+		</div>
+		<div id="bot" aria-hidden="true">
+			<div class="b"><s></s><s></s><i></i><i></i></div>
+			<span class="tip"></span>
+		</div>
+		<script type="module" src="/src/main.js"></script>
+	</body>
 </html>

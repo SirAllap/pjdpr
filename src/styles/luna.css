@@ -1,0 +1,87 @@
+/* Luna, behind the bar */
+#dog9 {
+	position: absolute;
+	right: 58px;
+	bottom: calc(100% - 1px);
+	width: 92px;
+	height: 84px;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 0;
+}
+#dog9 i {
+	position: absolute;
+	inset: 0;
+	background: url(/img/l-peek.webp) 50% 0/92px auto no-repeat;
+	transform: translateY(100%);
+	transform-origin: 60% 100%;
+	transition: transform 0.42s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+#dog9[data-n='1'] i {
+	transform: translateY(72%);
+}
+#dog9[data-n='2'] i {
+	transform: translateY(44%);
+}
+#dog9[data-n='3'] i {
+	transform: translateY(2%);
+}
+#session.dog:not(.open) {
+	overflow: visible;
+}
+#session.open #dog9 {
+	display: none;
+}
+.gw.mg {
+	scroll-margin: 8px;
+}
+.gw.mg .bd {
+	grid-template-columns: repeat(3, 1fr);
+	max-width: 290px;
+	gap: 9px;
+}
+.gw.mg i {
+	aspect-ratio: 1.45;
+}
+.gw.mg i img {
+	object-position: 50% 24%;
+}
+.gw.mg i.dull img {
+	filter: grayscale(1) brightness(0.72);
+}
+.gw.mg i:not(.dull):not(.down) {
+	box-shadow: 0 0 0 2px var(--txt);
+}
+.gw.mg i.down {
+	transform: rotateX(88deg);
+	opacity: 0;
+	transition:
+		transform 0.5s cubic-bezier(0.5, 0, 0.75, 0.6),
+		opacity 0.2s 0.4s;
+}
+.gw.mg .qq {
+	min-height: 4.4em;
+}
+@media (max-height: 500px) and (min-width: 560px) {
+	.gw.mg {
+		display: grid;
+		grid-template-columns: 176px 1fr;
+		gap: 0 16px;
+		align-items: start;
+	}
+	.gw.mg .bd {
+		grid-row: 1/3;
+		gap: 7px;
+	}
+	.gw.mg i {
+		aspect-ratio: 1.2;
+	}
+	.gw.mg .qq {
+		margin: 0 0 10px;
+		font-size: 15px;
+		line-height: 1.35;
+	}
+	.gw.mg .yn button {
+		flex: 1;
+	}
+}

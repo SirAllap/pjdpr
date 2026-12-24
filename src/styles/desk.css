@@ -1,0 +1,57 @@
+/* on a desk it is the prompt of a session: always there, centred, with its status line */
+#foot {
+	display: none;
+}
+@media (min-width: 861px) and (min-height: 501px) {
+	#session {
+		--w: min(780px, 100% - 48px);
+		width: var(--w);
+		left: calc((100% - var(--w)) / 2);
+		right: auto;
+		bottom: 16px;
+	}
+	#session.home:not(.busy),
+	#session {
+		border-radius: 14px;
+	}
+	#foot {
+		display: flex;
+		justify-content: space-between;
+		gap: 20px;
+		padding: 0 16px 9px 18px;
+		font: 13px/1.3 var(--ui);
+		color: var(--dim);
+	}
+	#foot b {
+		font-weight: 400;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	#foot span {
+		flex: none;
+	}
+	#session.busy:not(.open) #foot {
+		display: none;
+	}
+	#ask {
+		padding-bottom: 2px;
+	}
+	body::after {
+		content: '';
+		position: fixed;
+		z-index: 8;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 124px;
+		pointer-events: none;
+		background: linear-gradient(to top, var(--bg) 30%, color-mix(in srgb, var(--bg) 72%, transparent) 62%, transparent);
+	}
+	footer {
+		padding-bottom: 140px;
+	}
+	html.talk footer {
+		padding-bottom: 480px;
+	}
+}

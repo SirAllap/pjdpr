@@ -1,0 +1,6 @@
+/* in daylight he is black: a light edge keeps him apart from the dark films he crosses */
+html[data-mode='light'] #bot .b {
+	box-shadow:
+		0 0 0 1.5px #f6f7f9,
+		0 6px 16px rgba(24, 32, 48, 0.28);
+}

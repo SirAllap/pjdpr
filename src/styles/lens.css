@@ -1,0 +1,60 @@
+/* What an agent sees while the mascot is being held: src/mascot/lens.js */
+#lens {
+	position: fixed;
+	inset: 0;
+	z-index: 9;
+	pointer-events: none;
+}
+#lens > * {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+#lens > div,
+#lens > i {
+	width: var(--d);
+	height: var(--d);
+}
+#lens > div {
+	-webkit-backdrop-filter: grayscale(1) contrast(1.15);
+	backdrop-filter: grayscale(1) contrast(1.15);
+}
+#lens canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+#lens > i {
+	border: 1.5px solid #dfe3ea;
+	border-radius: 50%;
+	box-shadow: 0 10px 40px #0006;
+}
+#lens > p {
+	max-width: min(340px, calc(100vw - 16px));
+	margin: 0;
+	padding: 8px 12px;
+	border: 1px solid #ffffff2e;
+	border-radius: 10px;
+	background: #0c0e11;
+	color: #dfe3ea;
+	font: 500 12px/1.45 var(--mono);
+	text-align: left;
+	transition: opacity 0.15s;
+}
+#lens > p[hidden] {
+	display: none;
+}
+#lens b {
+	font-weight: 700;
+}
+#lens em,
+#lens small {
+	color: #a4aab5;
+	font: inherit;
+}
+#lens small {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
