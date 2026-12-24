@@ -2,6 +2,7 @@ import { norm } from '../knowledge/projects.js';
 import { L } from '../language/language.js';
 import { nowYM } from '../memory.js';
 import { late } from '../late.js';
+import { state } from '../state.js';
 
 /* ---- the questions a recruiter types first: read by shape, answered whole ---- */
 export const HOPS = new Set(),
@@ -18,7 +19,16 @@ export const DEJA = (plans, text) => {
 	asked1 ??= text.slice(0, 90);
 	const p = plans[0],
 		t = [p?.tell || []].flat().filter(Boolean);
-	if (plans.length > 1 || !t.length || p.close || p.trick || /^(?:math|deja|poem|duck\w*|coin|bored|hello|hi|thanks|bye|inject)$/.test(p.k || ''))
+	if (
+		plans.length > 1 ||
+		!t.length ||
+		p.close ||
+		p.trick ||
+		state.visit ||
+		p.visit ||
+		p.fresh ||
+		/^(?:math|deja|poem|duck\w*|coin|bored|hello|hi|thanks|bye|inject)$/.test(p.k || '')
+	)
 		return plans;
 	const id = hop(text),
 		sig = t.join('|') + (p.rows || []).length,

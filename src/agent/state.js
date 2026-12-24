@@ -23,5 +23,9 @@ export const state = {
 	sofaAt: 0,
 	sofaLast: '',
 	sofaTurn: 0,
+	/* the stop of the guided visit, the last list shown and where the page was before the last answer moved it */
+	visit: null,
+	list: null,
+	cameFrom: null,
 	V: null,
 };

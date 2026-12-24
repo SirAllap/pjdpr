@@ -17,6 +17,8 @@ import { GEN, multi } from './talk/context.js';
 import { DRAFT } from './talk/drafts.js';
 import { THANKS } from './talk/job-specs.js';
 import { PAGE_LANGUAGE } from './talk/page-language.js';
+import { VISIT, visitChips } from './talk/guided-visit.js';
+import { REQUEST } from './talk/requests.js';
 import { HALF, WHOLE } from './talk/pairs.js';
 import { plainSense } from './talk/plain-sense.js';
 import { DEJA, HOPS, hop } from './talk/repeats.js';
@@ -37,10 +39,11 @@ export async function ask(text, shown) {
 	}
 	if (!shown) HOPS.clear();
 	HOPS.add(hop(text));
-	pane.classList.remove('tour');
+	pane.classList.remove('tour', 'visit');
 	text = text.trim();
 	if (!text) return;
-	const fresh = shown == null;
+	const fresh = shown == null,
+		wasAt = scrollY;
 	const id = ++state.run,
 		t0 = performance.now(),
 		offer = OFF.is(text) || OFF.force;
@@ -65,13 +68,14 @@ export async function ask(text, shown) {
 			return f(...x);
 		};
 	}
+	let onVisit = false;
 	const fin = (...n) => {
 		busy(false);
 		state.driving = false;
 		stop.hidden = true;
-		if (stat.textContent !== L('waiting for you', 'esperándote')) {
+		if (typeof onVisit === 'string' || stat.textContent !== L('waiting for you', 'esperándote')) {
 			const s = (performance.now() - t0) / 1000;
-			stat.textContent = s < 0.1 ? L('done', 'hecho') : L('done in ', 'hecho en ') + s.toFixed(1) + ' s';
+			stat.textContent = typeof onVisit === 'string' ? onVisit : s < 0.1 ? L('done', 'hecho') : L('done in ', 'hecho en ') + s.toFixed(1) + ' s';
 		}
 		open();
 		{
@@ -80,10 +84,11 @@ export async function ask(text, shown) {
 						.replace(/[^a-z0-9ñ ]/g, '')
 						.trim(),
 				me = nq(text);
-			n = n.filter(x => x && nq(x) !== me && !/is he available|está disponible/.test(x));
+			n = visitChips(onVisit, n).filter(x => x && (onVisit || nq(x) !== me) && !/is he available|está disponible/.test(x));
 		}
 		n = [...new Set(n.filter(Boolean))].slice(0, 3);
 		state.lastNext = n;
+		if (Math.abs(scrollY - wasAt) > 200) state.cameFrom = wasAt;
 		R.end(n);
 		clear();
 		setTimeout(() => id === state.run && BOT.free(), 1200);
@@ -147,6 +152,7 @@ export async function ask(text, shown) {
 			if (p.end) R.tell(p.end);
 			if (p.chips) {
 				R.chips(p.chips);
+				state.list = { of: p.chips, at: -1, run: state.run };
 				light(p.chips.map(d => d.id));
 			}
 			if (p.act) await p.act(R);
@@ -154,6 +160,40 @@ export async function ask(text, shown) {
 			if (p.gate) R.gate(...p.gate);
 			if (p.topic !== undefined) state.topic = p.topic;
 			state.lastSrc = p.src || 'cv';
+		};
+		const quickTour = async () => {
+			const T = [
+				[by.smith, L('His job: full-stack at Smith.ai', 'Su trabajo: full-stack en Smith.ai')],
+				[by.agentglass, L('His tool: every agent, one window', 'Su herramienta: todos los agentes juntos')],
+				[by.alavera, L('His game, played live', 'Su juego, en directo')],
+				[by.about, L("That's David, with Luna", 'Ese es David, con Luna')],
+			];
+			wake();
+			close();
+			for (const [k, [d, t]] of T.entries()) {
+				$$('.lit').forEach(e => e.classList.remove('lit'));
+				light([d.id]);
+				if (d.type === 'project') await fly(d.id);
+				if (id !== state.run) throw 0;
+				await point(d, id);
+				if (id !== state.run) throw 0;
+				pane.classList.add('tour');
+				if (d === by.about) {
+					BOT.hold($('#about figure'));
+					setTimeout(() => BOT.react('luna', 1), calm.matches ? 0 : 760);
+				} else if (d.type === 'project') setTimeout(() => BOT.react(d.id, 1), 200);
+				stat.textContent = `${k + 1}/${T.length}  ${t}`;
+				await wait(calm.matches ? 2200 : 3200);
+				if (id !== state.run) throw 0;
+			}
+			pane.classList.remove('tour');
+			R.tell(L('Those are the four places to start:', 'Esos son los cuatro sitios por donde empezar:'));
+			R.chips(T.map(x => x[0]));
+			return fin(
+				L('why should I hire him?', '¿por qué contratarle?'),
+				L('match a job offer', 'analiza una oferta'),
+				L('how do I contact him?', '¿cómo le contacto?'),
+			);
 		};
 		if (!long) {
 			const bare = text
@@ -194,9 +234,15 @@ export async function ask(text, shown) {
 				keep = state.topic;
 			let plans = [];
 			{
-				const p1 = DRAFT(c, text) || PAGE_LANGUAGE(text) || SMALL_TALK(c, text) || SOFA(c, text),
+				const p0 = VISIT(c, text) || REQUEST(c, text),
+					p1 = p0 || DRAFT(c, text) || PAGE_LANGUAGE(text) || SMALL_TALK(c, text) || SOFA(c, text),
 					p = p1 || SHORT(c, text) || WHOLE(c) || THANKS(text);
-				if (p) plans = plainSense(c, text, [p], p1 ? 'sure' : 'rule');
+				if (p0?.quick) {
+					state.visit = null;
+					return quickTour();
+				}
+				if (p0) plans = [p0];
+				else if (p) plans = plainSense(c, text, [p], p1 ? 'sure' : 'rule');
 			}
 			if (!plans.length && parts.length > 1 && !(c.named.length > 1 && / (compare|compara|vs|versus) /.test(c.n))) {
 				for (const p of parts) {
@@ -263,7 +309,9 @@ export async function ask(text, shown) {
 				plans = DEJA(plans, text);
 				state.lastQ = text;
 				if (c.changed.length) await S(L('correct', 'corregir'), c.changed.map(x => x.join(' → ')).join(', '));
+				pane.classList.toggle('visit', !!plans[0].compact);
 				for (const p of plans) await render(p);
+				onVisit = plans.at(-1).visit;
 				fin(...rest, ...(plans.at(-1).next?.() || []));
 				{
 					const p = plans[0],
@@ -304,40 +352,6 @@ export async function ask(text, shown) {
 				),
 			);
 			return fin(L('give me the tour', 'hazme un tour'), L('match a job offer', 'analiza una oferta'));
-		}
-		if (/ (tour|guia|guiame|recorrido) /.test(n)) {
-			const T = [
-				[by.smith, L('His job: full-stack at Smith.ai', 'Su trabajo: full-stack en Smith.ai')],
-				[by.agentglass, L('His tool: every agent, one window', 'Su herramienta: todos los agentes juntos')],
-				[by.alavera, L('His game, played live', 'Su juego, en directo')],
-				[by.about, L("That's David, with Luna", 'Ese es David, con Luna')],
-			];
-			wake();
-			close();
-			for (const [k, [d, t]] of T.entries()) {
-				$$('.lit').forEach(e => e.classList.remove('lit'));
-				light([d.id]);
-				if (d.type === 'project') await fly(d.id);
-				if (id !== state.run) throw 0;
-				await point(d, id);
-				if (id !== state.run) throw 0;
-				pane.classList.add('tour');
-				if (d === by.about) {
-					BOT.hold($('#about figure'));
-					setTimeout(() => BOT.react('luna', 1), calm.matches ? 0 : 760);
-				} else if (d.type === 'project') setTimeout(() => BOT.react(d.id, 1), 200);
-				stat.textContent = `${k + 1}/${T.length}  ${t}`;
-				await wait(calm.matches ? 2200 : 3200);
-				if (id !== state.run) throw 0;
-			}
-			pane.classList.remove('tour');
-			R.tell(L('Those are the four places to start:', 'Esos son los cuatro sitios por donde empezar:'));
-			R.chips(T.map(x => x[0]));
-			return fin(
-				L('why should I hire him?', '¿por qué contratarle?'),
-				L('match a job offer', 'analiza una oferta'),
-				L('how do I contact him?', '¿cómo le contacto?'),
-			);
 		}
 		if (/ (check|analiza|comprueba|match|encaja|fit) .*(offer|oferta|job|puesto|description) /.test(n) && raw.length < 14) {
 			R.tell(

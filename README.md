@@ -9,7 +9,7 @@ The portfolio of David Pallarés Robaina, full-stack software engineer in Sevill
 ## What is in it
 
 - **A page you can read in a minute**, in English and Spanish, light and dark, made for the phone first.
-- **An agent with no language model.** It answers in both languages, drives the page, compares projects and checks a pasted job offer against the CV. It is a knowledge base, a search index and rules, and it runs in the browser: nothing you type is sent anywhere.
+- **An agent with no language model.** It answers in both languages, shows people round the page one stop at a time, compares projects and checks a pasted job offer against the CV. It is a knowledge base, a search index and rules, and it runs in the browser: nothing you type is sent anywhere.
 - **3D with three.js**: the logo as tens of thousands of particles, 2026 as a ring with one block per day, and the real 56-key split keyboard with its layers.
 - **Live project covers.** Every frame of a cover is a function of time, so it can stop anywhere and pick up again.
 - **A CV** in two versions, for dark and light, with real text inside.

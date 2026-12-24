@@ -89,6 +89,8 @@ import './phrases/general-answers.js';
 import './talk/small-talk.js';
 import './talk/no-answer.js';
 import './talk/plain-sense.js';
+import './talk/guided-visit.js';
+import './talk/requests.js';
 import './meaning/vectors.js';
 import './think.js';
 import './offer.js';

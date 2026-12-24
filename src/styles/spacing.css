@@ -1371,3 +1371,9 @@ p.doc {
 		font-size: 12.5px;
 	}
 }
+
+/* the guided visit: only the current stop, so the page stays in view */
+#session.visit #log:not(.all) .run.old,
+#session.visit #log:not(.all) .run:not(.old) .me {
+	display: none;
+}

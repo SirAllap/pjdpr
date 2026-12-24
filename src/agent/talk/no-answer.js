@@ -3,6 +3,7 @@ import { L } from '../language/language.js';
 import { vary } from '../memory.js';
 import { late } from '../late.js';
 import { state } from '../state.js';
+import { CANNOT, isRequest } from './requests.js';
 
 /* ---- when no answer is safe: say something a person could say. Never a fact, never a guess ---- */
 const GOOD_NEWS =
@@ -65,6 +66,7 @@ export const NO_ANSWER = (c, text) => {
 		who = luna ? 'luna' : bot ? 'bot' : him ? 'he' : fresh && state.sofaWho === 'luna' && k < 5 ? 'luna' : 'he',
 		good = X(GOOD_NEWS),
 		bad = X(BAD_NEWS);
+	if (isRequest(q)) return CANNOT();
 	if (ask) {
 		const h = late.STEP_BACK(c, text),
 			nx = h.next,
@@ -84,7 +86,7 @@ export const NO_ANSWER = (c, text) => {
 				? [L('tell me more about Luna', 'cuéntame más de Luna'), L('can I pet her?', '¿la puedo acariciar?')]
 				: id.startsWith('bot')
 					? [L('do a flip', 'haz una voltereta'), L('who is he?', '¿quién es?')]
-					: [L('who is he?', '¿quién es?'), L('who is Luna?', '¿quién es Luna?'), L('surprise me', 'sorpréndeme')],
+					: [L('who is he?', '¿quién es?'), L('guide me step by step', 'guíame paso a paso'), L('surprise me', 'sorpréndeme')],
 	});
 	if (X(/ (?:passed away|died|dead|death|funeral|murio|fallecio|ha muerto|se murio|se me murio|fallecido|cancer|hospital|cementerio|entierro) /))
 		return say('sorry', [
@@ -153,16 +155,16 @@ export const NO_ANSWER = (c, text) => {
 	if (k > 2)
 		return say(
 			'y',
-			['Go on, I’m reading.', 'Sigue, que te leo.'],
-			['That wasn’t in my notes. I’ll keep it.', 'Eso no venía en mis notas. Me lo quedo.'],
+			['I have no answer for that one. About David’s work I do.', 'Para eso no tengo respuesta. Sobre el trabajo de David, sí.'],
+			['I didn’t quite get that. Can you put it another way?', 'No lo he pillado del todo. ¿Me lo dices de otra forma?'],
 			['Nobody tells me these things. Go on.', 'A mí estas cosas no me las cuenta nadie. Sigue.'],
 			['I had no idea. Cursors don’t get out much.', 'Ni idea tenía. Los cursores salimos poco.'],
 		);
 	return say(
 		'x',
-		['I’m with you. What would you like to know?', 'Te sigo. ¿Qué te cuento?'],
+		['I didn’t get that one. What would you like to know about David?', 'Esa no la pillo. ¿Qué quieres saber de David?'],
 		['All right. Where do we go next?', 'Vale. ¿Por dónde seguimos?'],
-		['Understood, more or less. Ask me anything.', 'Entendido, más o menos. Pregunta lo que quieras.'],
+		['Ask me about his work, or I can take you round the page.', 'Pregúntame por su trabajo, o te llevo por la página.'],
 	);
 };
 

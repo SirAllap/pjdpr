@@ -488,6 +488,7 @@ export const BANK = [
 				'Diez proyectos con portada en esta página, unas cuantas herramientas pequeñas, dos webs de clientes y, aparte, los de clase.',
 			),
 			go: [by.agentglass],
+			chips: ['agentglass', 'alavera', 'vecinal', 'rumio', 'rigset', 'fulla', 'solfa', 'swapkin', 'pawcook', 'context-diet'].map(i => by[i]),
 			next: N('which project is best?||¿cuál es el mejor proyecto?', 'what can I try now?||¿qué puedo probar ahora?'),
 		}),
 		'how many projects does he have|how many apps has he built|list all his projects|show me his projects|what has he built',

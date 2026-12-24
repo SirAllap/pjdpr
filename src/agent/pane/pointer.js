@@ -51,6 +51,9 @@ export const point = async (d, id, terms = []) => {
 		document.body.style.paddingBottom = Math.max(0, el.getBoundingClientRect().top + scrollY - 84 + innerHeight - H.scrollHeight) + 'px';
 	}
 	const aim = () => {
+		/* on a phone the chat covers the lower half: show the thing itself, not its heading */
+		const view = d.view && innerWidth < 861 && $(d.view);
+		if (view) return Math.max(0, view.getBoundingClientRect().top + scrollY - 64);
 		const n = BOT.need(el),
 			h = el.offsetHeight,
 			v = innerHeight - 90,
