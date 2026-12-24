@@ -16,6 +16,7 @@ import './page/cv.js';
 import './page/screens.js';
 import './page/agent-loader.js';
 import './page/menu.js';
+import './page/language.js';
 
 // The 3D travels on its own: the page is already readable while it loads. The agent comes later still (page/agent-loader.js).
 import('./scene/index.js').catch(error => {
