@@ -23,3 +23,5 @@ import('./scene/index.js').catch(error => {
 	console.warn('The 3D scene could not start', error);
 	window.__in?.();
 });
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
