@@ -14,9 +14,10 @@ import './mascot/mascot.js';
 import './page/theme.js';
 import './page/cv.js';
 import './page/screens.js';
+import './page/agent-loader.js';
 import './page/menu.js';
 
-// The 3D travels on its own: the page is already readable while it loads.
+// The 3D travels on its own: the page is already readable while it loads. The agent comes later still (page/agent-loader.js).
 import('./scene/index.js').catch(error => {
 	console.warn('The 3D scene could not start', error);
 	window.__in?.();
