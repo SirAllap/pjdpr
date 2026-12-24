@@ -24,4 +24,11 @@ import('./scene/index.js').catch(error => {
 	window.__in?.();
 });
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+// update() so that whoever has the worker of the previous site gets this one on the first visit
+if ('serviceWorker' in navigator && import.meta.env.PROD)
+	addEventListener('load', () =>
+		navigator.serviceWorker
+			.register('/sw.js')
+			.then(registration => registration.update())
+			.catch(() => {}),
+	);

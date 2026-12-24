@@ -43,7 +43,7 @@ npm run build    # production build, in dist/
 npm run preview  # serve that build
 ```
 
-Every push to `main` is deployed.
+Cloudflare Pages builds every push to `main` with `npm run build` and serves `dist`.
 
 ## Credits
 
