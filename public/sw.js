@@ -38,6 +38,7 @@ self.addEventListener('fetch', event => {
 	if (request.headers.has('range') || /\.(mp4|pdf)$/.test(url.pathname)) return;
 
 	if (request.mode === 'navigate') {
+		if (url.pathname !== '/') return;
 		event.respondWith(refresh(event, '/').catch(async () => (await caches.match('/')) || Response.error()));
 		return;
 	}
