@@ -1,0 +1,108 @@
+/* The 404 page, on its own: no script, and the mascot stands in for the zero */
+@import './fonts.css';
+:root {
+	color-scheme: light dark;
+	--bg: light-dark(#f1f2f4, #141517);
+	--txt: light-dark(#17181b, #f4f5f6);
+	--dim: light-dark(#555b64, #a8adb4);
+}
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--txt);
+	font:
+		17px/1.6 Rubik,
+		system-ui,
+		sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+main {
+	box-sizing: border-box;
+	min-height: 100vh;
+	min-height: 100svh;
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+.code {
+	display: flex;
+	align-items: center;
+	gap: 0.08em;
+	margin: 0 0 28px;
+	color: var(--txt);
+	font-size: clamp(120px, 36vw, 220px);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+.bot {
+	position: relative;
+	width: 0.62em;
+	height: 0.74em;
+	border-radius: 0.24em / 0.27em;
+	background: var(--txt);
+}
+.bot::before,
+.bot::after {
+	content: '';
+	position: absolute;
+	top: 0.2em;
+	left: 0.17em;
+	width: 0.075em;
+	height: 0.2em;
+	border-radius: 1em;
+	background: var(--bg);
+	animation: look 6s infinite ease-in-out;
+}
+.bot::after {
+	left: 0.375em;
+}
+@keyframes look {
+	0%,
+	30%,
+	100% {
+		transform: none;
+	}
+	38%,
+	55% {
+		transform: translateX(-0.08em);
+	}
+	63%,
+	80% {
+		transform: translateX(0.08em);
+	}
+	92% {
+		transform: scaleY(0.1);
+	}
+}
+h1 {
+	margin: 0;
+	font-size: clamp(26px, 6vw, 36px);
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+}
+h1 + p {
+	margin: 8px 0 32px;
+	color: var(--dim);
+}
+a {
+	padding: 13px 20px;
+	border-radius: 12px;
+	background: var(--txt);
+	color: var(--bg);
+	font-weight: 500;
+	text-decoration: none;
+}
+a:focus-visible {
+	outline: 2px solid var(--txt);
+	outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.bot::before,
+	.bot::after {
+		animation: none;
+	}
+}
